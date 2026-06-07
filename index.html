@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>海贼大冒险 - 魂斗罗风格</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 开始界面 -->
+    <div id="startScreen" class="screen">
+        <div class="start-content">
+            <div class="logo">
+                <h1>⚓ 海贼大冒险 ⚓</h1>
+                <p>PIRATE ADVENTURE</p>
+            </div>
+            
+            <div class="start-btn" onclick="startGame()">🏴‍☠️ 启航！</div>
+            <div class="controls-info">
+                <div class="keys">
+                    <span>A/D 移动</span>
+                    <span>K 跳跃/攀爬</span>
+                    <span>S 下蹲</span>
+                    <span>J 射击</span>
+                    <span>Z/X 近战</span>
+                    <span>Shift 奔跑</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 游戏界面 -->
+    <div id="gameScreen" class="screen hidden">
+        <div class="game-header">
+            <div class="lives">
+                <span class="lives-label">生命</span>
+                <div class="hearts">
+                    <span class="heart">❤️</span>
+                    <span class="heart">❤️</span>
+                    <span class="heart">❤️</span>
+                </div>
+            </div>
+            <div class="score">
+                <span class="score-label">宝藏</span>
+                <span id="score">0</span> 💰
+            </div>
+            <div class="level">
+                <span class="level-label">关卡</span>
+                <span id="level">1</span>
+            </div>
+        </div>
+        <canvas id="gameCanvas" width="800" height="450"></canvas>
+        <div class="level-name" id="levelName">🌊 皇家港码头</div>
+        <div id="waveInfo" class="wave-info"></div>
+        <!-- 优化viewport -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+
+<div class="mobile-controls">
+    <div class="dpad">
+        <div class="dpad-up" 
+             ontouchstart="touchUp()" ontouchend="" ontouchcancel=""
+             onmousedown="touchUp()">▲</div>
+        <div class="dpad-left" 
+             ontouchstart="touchLeft(true)" ontouchend="touchLeft(false)" ontouchcancel="touchLeft(false)"
+             onmousedown="touchLeft(true)" onmouseup="touchLeft(false)" onmouseleave="touchLeft(false)">◀</div>
+        <div class="dpad-right" 
+             ontouchstart="touchRight(true)" ontouchend="touchRight(false)" ontouchcancel="touchRight(false)"
+             onmousedown="touchRight(true)" onmouseup="touchRight(false)" onmouseleave="touchRight(false)">▶</div>
+        <div class="dpad-down" 
+             ontouchstart="touchDown(true)" ontouchend="touchDown(false)" ontouchcancel="touchDown(false)"
+             onmousedown="touchDown(true)" onmouseup="touchDown(false)" onmouseleave="touchDown(false)">▼</div>
+    </div>
+    <div class="action-buttons">
+        <div class="action-btn shoot-btn" 
+             ontouchstart="touchShoot()" 
+             onmousedown="touchShoot()">🔫</div>
+        <div class="action-btn melee-btn" 
+             ontouchstart="touchMelee()" 
+             onmousedown="touchMelee()">⚔️</div>
+    </div>
+</div>
+    </div>
+
+    <!-- 游戏结束界面 -->
+    <div id="gameOverScreen" class="screen hidden">
+        <div class="gameover-content">
+            <h2>💀 被击沉了！</h2>
+            <p class="final-score">收集宝藏：<span id="finalScore">0</span> 💰</p>
+            <div class="btn-group">
+                <div class="btn primary" onclick="restartGame()">再次启航</div>
+                <div class="btn secondary" onclick="backToMenu()">返回港口</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 关卡完成界面 -->
+    <div id="levelCompleteScreen" class="screen hidden">
+        <div class="complete-content">
+            <h2>🎊 关卡完成！</h2>
+            <p class="level-score">关卡宝藏：<span id="levelScore">0</span> 💰</p>
+            <div class="btn-group">
+                <div class="btn primary" onclick="nextLevel()">下一关！</div>
+                <div class="btn secondary" onclick="backToMenu()">返回港口</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
